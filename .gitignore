@@ -1,5 +1,7 @@
 xcuserdata
-xcshareddata
+xcuserdata-tmp
+xcshareddata/workspace-settings
+xcshareddata/IDEWorkspaceChecks.plist
 SlowQuitAppsLauncher/.DS_Store
 
 .DS_Store
