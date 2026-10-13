@@ -4,12 +4,15 @@
 
 @interface SQAOverlayWindowController () {
 @private
-    SQAOverlayView *overlayView;
+    SQAOverlayView *localOverlayView;
     NSTextField *titleView;
 }
 @end
 
 @implementation SQAOverlayWindowController
+
+// The ivar holds the real instance; the property merely exposes it for tests.
+@synthesize overlayView = localOverlayView;
 
 - (id)init {
     self = [super initWithWindowNibName:@"SQAOverlayWindow"];
@@ -18,7 +21,7 @@
         // 240 = 200 (actual width of bar) + 20 (padding) + (20 padding)
         // 20 is defined in the internals of SQAOverlayView.
         const NSRect overlayFrame = NSMakeRect(0, 0, 240, 240);
-        overlayView = [[SQAOverlayView alloc] initWithFrame:overlayFrame];
+        localOverlayView = [[SQAOverlayView alloc] initWithFrame:overlayFrame];
 
         titleView = [NSTextField labelWithString:@"ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
         titleView.editable = NO;
@@ -37,14 +40,14 @@
 
         [titleFxView addSubview:titleView];
 
-        NSStackView *stackView = [NSStackView stackViewWithViews:@[overlayView, titleFxView]];
-        stackView.orientation = NSLayoutConstraintOrientationVertical;
+        NSStackView *stackView = [NSStackView stackViewWithViews:@[localOverlayView, titleFxView]];
+        stackView.orientation = NSUserInterfaceLayoutOrientationVertical;
         stackView.alignment = NSLayoutAttributeCenterX;
         stackView.spacing = 0;
 
         [NSLayoutConstraint activateConstraints:@[
-            [overlayView.widthAnchor constraintEqualToConstant:overlayFrame.size.width],
-            [overlayView.heightAnchor constraintEqualToConstant:overlayFrame.size.height],
+            [localOverlayView.widthAnchor constraintEqualToConstant:overlayFrame.size.width],
+            [localOverlayView.heightAnchor constraintEqualToConstant:overlayFrame.size.height],
 
             // Add some horizontal padding to the text field.
             [titleFxView.widthAnchor constraintEqualToAnchor:titleView.widthAnchor constant:5],
@@ -68,16 +71,18 @@
 
 #pragma mark - SQAOverlayViewInterface implementation
 
-- (void)showOverlay:(CGFloat)duration withTitle:(NSString * _Nonnull)title {
+- (void)showOverlay:(CGFloat)duration withTitle:(NSString *)title withIcon:(NSImage * _Nullable)icon {
     titleView.stringValue = title;
     [titleView sizeToFit];
+
+    [localOverlayView setAppIcon:icon];
 
     [self showWindow:nil];
     [self.window center];
     [self.window makeKeyAndOrderFront:self];
 
-    overlayView.progressDuration = duration;
-    [overlayView updateLayer];
+    localOverlayView.progressDuration = duration;
+    [localOverlayView updateLayer];
 }
 
 - (void)hideOverlay {
@@ -85,7 +90,7 @@
 }
 
 - (void)resetOverlay {
-    [overlayView reset];
+    [localOverlayView reset];
 }
 
 @end

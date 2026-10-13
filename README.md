@@ -9,6 +9,7 @@
 * 5、新增弹窗设置，可以设置菜单栏是否显示勾选；
 * 6、新增弹窗设置，可以设置退出的时间长度（0.5-10s）均可滑动设置；
 * 7、提供新的logo图标，支持深色模式，符合macos26整体视觉。
+* 8、退出确认弹窗中心显示当前退出应用的应用图标，便于识别无窗口应用（如菜单栏应用）。
 
 ![Preview](./img/image.png?raw=true "QuitSlowly.app preview")
 ![Preview](./img/preview.gif?raw=true "QuitSlowly.app preview")
@@ -18,6 +19,9 @@ other words, you have to hold down Cmd-Q for 1 second before an application
 will quit.
 
 When the delay is active, an overlay is drawn at the center of the screen.
+The overlay shows the icon of the application being quit inside the
+progress ring, so you can always see what you are about to quit (useful for
+apps without windows, such as menu bar utilities).
 
 ## Why?
 

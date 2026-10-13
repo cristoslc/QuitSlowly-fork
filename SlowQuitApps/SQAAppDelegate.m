@@ -104,12 +104,15 @@
     if (overlayView) {
         stateMachine.onStart = ^{
             NSString *appTitle = @"";
+            NSImage *appIcon = nil;
             NSRunningApplication *app = findActiveApp();
             if (app) {
                 appTitle = [app localizedName] ?: @"";
+                appIcon = [app icon];
             }
             [weakOverlay showOverlay:weakSM.completionDurationInSeconds
-                           withTitle:appTitle];
+                           withTitle:appTitle
+                            withIcon:appIcon];
         };
         stateMachine.onCompletion = ^{
             NSRunningApplication *app = findActiveApp();
@@ -184,11 +187,11 @@
     return (invertList ? NO : YES);
 }
 
-NSRunningApplication* findActiveApp() {
+NSRunningApplication* findActiveApp(void) {
     return [[NSWorkspace sharedWorkspace] menuBarOwningApplication];
 }
 
-BOOL hasAccessibility() {
+BOOL hasAccessibility(void) {
 #if defined(DEBUG)
     return YES;
 #else

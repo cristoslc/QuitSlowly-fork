@@ -1,12 +1,16 @@
 @import QuartzCore;
 #import "SQAOverlayView.h"
 
+static const CGFloat kAppIconSize = 64.0;
+
 @interface SQAOverlayView() {
 @private
     CAShapeLayer *bar;
     CAShapeLayer *outline;
     CAShapeLayer *track;
+    NSImageView *appIconView;
 }
+@property (nullable, nonatomic, strong) NSImage *appIcon;
 @end
 
 @implementation SQAOverlayView
@@ -69,6 +73,26 @@
 - (void)reset {
     [bar removeAllAnimations];
     bar.strokeEnd = 0;
+}
+
+- (void)setAppIcon:(NSImage *)appIcon {
+    if (!appIconView) {
+        appIconView = [[NSImageView alloc] init];
+        appIconView.editable = NO;
+        appIconView.imageScaling = NSImageScaleProportionallyDown;
+        appIconView.translatesAutoresizingMaskIntoConstraints = NO;
+        [self addSubview:appIconView];
+        [NSLayoutConstraint activateConstraints:@[
+            [appIconView.centerXAnchor constraintEqualToAnchor:self.centerXAnchor],
+            [appIconView.centerYAnchor constraintEqualToAnchor:self.centerYAnchor],
+            [appIconView.widthAnchor constraintEqualToConstant:kAppIconSize],
+            [appIconView.heightAnchor constraintEqualToConstant:kAppIconSize],
+        ]];
+    }
+    self->_appIcon = appIcon;
+    appIconView.image = appIcon;
+    appIconView.hidden = (appIcon == nil);
+    [appIconView setNeedsDisplay:YES];
 }
 
 #pragma mark - Helpers
