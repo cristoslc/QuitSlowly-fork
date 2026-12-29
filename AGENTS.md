@@ -1,5 +1,7 @@
 # AGENTS.md
 
+This file is this project's agent charter, the per-project twin of the global agents constitution; the two-layer naming is ruled 2026-12-29 (`dl-20261229T155736-2563`) and defined in `~/.agents/agents-md-detail/new-project-scaffolding.md`.
+
 Fork of [wittyv/QuitSlowly](https://github.com/wittyv/QuitSlowly), which is itself a patch fork of [dteoh/SlowQuitApps](https://github.com/dteoh/SlowQuitApps). This fork adds the icon of the target application to the quit overlay, so the app being quit is visible even when it has no windows.
 
 The overlay renders a circular progress ring (SQAOverlayView) plus the app title; the app icon sits in the middle of the ring. Data flow: SQAAppDelegate.cmdQPressed → SQAOverlayViewInterface.showOverlay:withTitle:withIcon: → SQAOverlayWindowController → SQAOverlayView.setAppIcon:.
